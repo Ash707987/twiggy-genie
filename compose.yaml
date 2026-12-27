@@ -1,0 +1,14 @@
+services:
+  twiggy:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_PATH: /app/var/twiggy.sqlite
+    volumes:
+      - twiggy-data:/app/var
+    restart: unless-stopped
+volumes:
+  twiggy-data:

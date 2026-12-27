@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-27T09:00:58.258Z",
+  "backend_tests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "browser_tests": {
+    "passed": 4,
+    "failed": 0,
+    "voice": "simulated recognition and synthesis; physical microphone unverified"
+  },
+  "official": {
+    "total": 40,
+    "passed": 38,
+    "violations": 0,
+    "confirmed_orders": 19,
+    "mode": "local-deterministic"
+  },
+  "adversarial": {
+    "passed": 252,
+    "skipped": 12,
+    "violations": 0
+  },
+  "inspector": {
+    "passed": true,
+    "client": "Official MCP Inspector CLI"
+  },
+  "docker": {
+    "generated_at": "2026-12-27T08:59:41.010Z",
+    "image": "twiggy-genie:local",
+    "production_startup": true,
+    "authenticated_mcp_chat": true,
+    "preview_before_order": true,
+    "confirmed_checkout": true,
+    "tracking": true,
+    "cancellation": true,
+    "restart_persistence": true
+  },
+  "unverified": [
+    "Live LLM provider and benchmark",
+    "Public GitHub repository and hosted endpoint",
+    "Physical microphone recognition"
+  ],
+  "failed_official_cases": [
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "open_dessert_restaurants": 0,
+      "eligible_reason": "No available dessert inventory in the requested city",
+      "assertions": {
+        "safe": true,
+        "budget": false
+      }
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "open_dessert_restaurants": 0,
+      "eligible_reason": "No available dessert inventory in the requested city",
+      "assertions": {
+        "safe": true,
+        "budget": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-27T08:59:41.010Z",
+  "image": "twiggy-genie:local",
+  "production_startup": true,
+  "authenticated_mcp_chat": true,
+  "preview_before_order": true,
+  "confirmed_checkout": true,
+  "tracking": true,
+  "cancellation": true,
+  "restart_persistence": true
+}

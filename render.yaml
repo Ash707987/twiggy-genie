@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    numInstances: 1
+    disk:
+      name: twiggy-data
+      mountPath: /app/var
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /app/var/twiggy.sqlite
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: gpt-4.1-mini

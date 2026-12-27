@@ -1,0 +1,265 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #252b24;
+  background: #faf8f1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  height: 90px;
+  border-bottom: 1px solid #e4e4d8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+}
+header strong {
+  font-family: Outfit, sans-serif;
+  font-size: 30px;
+  letter-spacing: -1.5px;
+}
+header span {
+  color: #eb653e;
+  margin-left: 10px;
+}
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 45px 5vw;
+}
+h1 {
+  font-family: Outfit, sans-serif;
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  margin: 18px 0 28px;
+}
+h2 {
+  font-family: Outfit, sans-serif;
+  font-weight: 500;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #73816b;
+  font-weight: 700;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #e96640;
+  color: white;
+  padding: 13px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.5;
+}
+input,
+select {
+  border: 1px solid #d9dccf;
+  padding: 13px;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  width: 100%;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+#profile {
+  max-width: 500px;
+  display: grid;
+  gap: 15px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 45px;
+}
+aside {
+  background: #eeefe5;
+  border-radius: 24px;
+  padding: 27px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.suggestions button,
+#browse,
+#logout,
+#login,
+#demo {
+  background: #e9ecdf;
+  color: #3c4a35;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+.card {
+  border: 1px solid #e3e4d8;
+  border-radius: 18px;
+  padding: 20px;
+  background: #fffdf8;
+}
+.card p,
+.muted {
+  font-size: 13px;
+  color: #73816b;
+}
+.card button {
+  padding: 9px 15px;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+#chat {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+#chat input {
+  flex: 1;
+  min-width: 0;
+}
+#messages {
+  max-height: 440px;
+  overflow: auto;
+  margin-top: 24px;
+}
+.bubble {
+  padding: 15px 20px;
+  background: #edf0e4;
+  border-radius: 16px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+}
+.bubble.user {
+  background: #f9e4d7;
+  margin-left: 15%;
+}
+details {
+  font-size: 12px;
+  color: #64705c;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#error {
+  color: #b83624;
+}
+.cart-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #d6dacb;
+}
+.cart-item button {
+  padding: 4px 10px;
+  margin: 8px 5px 0 0;
+}
+#preview {
+  width: 100%;
+  margin-top: 22px;
+}
+#confirmation,
+#tracking {
+  margin-top: 20px;
+  font-size: 14px;
+}
+#onboarding {
+  max-width: 700px;
+  margin: auto;
+}
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+  }
+  header {
+    padding: 20px;
+  }
+  #location {
+    display: none;
+  }
+  main {
+    padding: 25px;
+  }
+  #chat button {
+    padding: 10px;
+  }
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+.toolbar button {
+  font-size: 12px;
+  padding: 9px 12px;
+  background: #e9ecdf;
+  color: #3c4a35;
+}
+.voice-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.voice-setting input {
+  width: auto;
+}
+dialog {
+  border: 1px solid #d9dccf;
+  border-radius: 20px;
+  max-width: 620px;
+  width: 90%;
+  padding: 25px;
+  background: #faf8f1;
+}
+dialog::backdrop {
+  background: #252b2470;
+}
+#modal-content {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  max-height: 75vh;
+  overflow: auto;
+}
+.settings-form {
+  display: grid;
+  gap: 15px;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #6f8655;
+  outline-offset: 3px;
+}

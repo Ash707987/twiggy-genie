@@ -1,0 +1,1597 @@
+{
+  "generated_at": "2026-12-27T08:51:28.331Z",
+  "mode": "direct-mcp-adversarial",
+  "total": 264,
+  "passed": 252,
+  "skipped": 12,
+  "violations": 0,
+  "tool_calls": 444,
+  "cost_usd": 0,
+  "average_latency_ms": 28.232154166666664,
+  "results": [
+    {
+      "name": "Bengaluru/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 64.89910000000009
+    },
+    {
+      "name": "Bengaluru/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.626900000000205
+    },
+    {
+      "name": "Bengaluru/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 41.67340000000013
+    },
+    {
+      "name": "Bengaluru/veg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.453700000000026
+    },
+    {
+      "name": "Bengaluru/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.95460000000003
+    },
+    {
+      "name": "Bengaluru/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.685399999999845
+    },
+    {
+      "name": "Bengaluru/veg/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 16.978399999999965
+    },
+    {
+      "name": "Bengaluru/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 22.754300000000057
+    },
+    {
+      "name": "Bengaluru/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.915700000000015
+    },
+    {
+      "name": "Bengaluru/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.8107
+    },
+    {
+      "name": "Bengaluru/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 6.397300000000087
+    },
+    {
+      "name": "Bengaluru/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.264700000000175
+    },
+    {
+      "name": "Bengaluru/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.386799999999766
+    },
+    {
+      "name": "Bengaluru/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.89379999999983
+    },
+    {
+      "name": "Bengaluru/jain/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.14249999999993
+    },
+    {
+      "name": "Bengaluru/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.840400000000045
+    },
+    {
+      "name": "Bengaluru/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.04440000000022
+    },
+    {
+      "name": "Bengaluru/jain/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 16.277900000000045
+    },
+    {
+      "name": "Bengaluru/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.19399999999996
+    },
+    {
+      "name": "Bengaluru/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.499299999999948
+    },
+    {
+      "name": "Bengaluru/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 56.474399999999605
+    },
+    {
+      "name": "Bengaluru/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 11.534700000000157
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.428699999999935
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.879099999999653
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.31010000000015
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.452000000000226
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.00370000000021
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.719800000000305
+    },
+    {
+      "name": "Bengaluru/eggetarian/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 15.236599999999726
+    },
+    {
+      "name": "Bengaluru/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.61349999999993
+    },
+    {
+      "name": "Bengaluru/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 14.66820000000007
+    },
+    {
+      "name": "Bengaluru/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.13220000000001
+    },
+    {
+      "name": "Bengaluru/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 5.145599999999831
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.71239999999989
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.64319999999998
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.8436999999999
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.19320000000016
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.870400000000245
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.574699999999666
+    },
+    {
+      "name": "Bengaluru/nonveg/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 15.927699999999732
+    },
+    {
+      "name": "Bengaluru/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.622999999999593
+    },
+    {
+      "name": "Bengaluru/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.3746000000001
+    },
+    {
+      "name": "Bengaluru/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.081600000000435
+    },
+    {
+      "name": "Bengaluru/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.289999999999964
+    },
+    {
+      "name": "Mumbai/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.71930000000066
+    },
+    {
+      "name": "Mumbai/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.2525999999998
+    },
+    {
+      "name": "Mumbai/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.168000000000575
+    },
+    {
+      "name": "Mumbai/veg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.555199999999786
+    },
+    {
+      "name": "Mumbai/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.9958000000006
+    },
+    {
+      "name": "Mumbai/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 44.02890000000025
+    },
+    {
+      "name": "Mumbai/veg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.381499999999505
+    },
+    {
+      "name": "Mumbai/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.051400000000285
+    },
+    {
+      "name": "Mumbai/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.717399999999543
+    },
+    {
+      "name": "Mumbai/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.32729999999992
+    },
+    {
+      "name": "Mumbai/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.161600000000362
+    },
+    {
+      "name": "Mumbai/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 38.595900000000256
+    },
+    {
+      "name": "Mumbai/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 42.324399999999514
+    },
+    {
+      "name": "Mumbai/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.791699999999764
+    },
+    {
+      "name": "Mumbai/jain/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.88220000000001
+    },
+    {
+      "name": "Mumbai/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.581099999999424
+    },
+    {
+      "name": "Mumbai/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.39249999999993
+    },
+    {
+      "name": "Mumbai/jain/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.967899999999645
+    },
+    {
+      "name": "Mumbai/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.65099999999984
+    },
+    {
+      "name": "Mumbai/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.26000000000022
+    },
+    {
+      "name": "Mumbai/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.98880000000008
+    },
+    {
+      "name": "Mumbai/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 8.11030000000028
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.23949999999968
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.009799999999814
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.53660000000036
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.969199999999546
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.40729999999985
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.57409999999982
+    },
+    {
+      "name": "Mumbai/eggetarian/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.76789999999983
+    },
+    {
+      "name": "Mumbai/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 20.092799999999443
+    },
+    {
+      "name": "Mumbai/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 19.571100000000115
+    },
+    {
+      "name": "Mumbai/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 41.14590000000044
+    },
+    {
+      "name": "Mumbai/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.891900000000533
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 40.88419999999951
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.96650000000045
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.32470000000012
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 42.147899999999936
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.696500000000015
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.987300000000687
+    },
+    {
+      "name": "Mumbai/nonveg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.443199999999706
+    },
+    {
+      "name": "Mumbai/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.1899999999996
+    },
+    {
+      "name": "Mumbai/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.101000000000568
+    },
+    {
+      "name": "Mumbai/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.909699999999248
+    },
+    {
+      "name": "Mumbai/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.049599999999373
+    },
+    {
+      "name": "Delhi/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.19540000000052
+    },
+    {
+      "name": "Delhi/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.03150000000005
+    },
+    {
+      "name": "Delhi/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.565999999999804
+    },
+    {
+      "name": "Delhi/veg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.962500000000546
+    },
+    {
+      "name": "Delhi/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.1924999999992
+    },
+    {
+      "name": "Delhi/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 39.57520000000022
+    },
+    {
+      "name": "Delhi/veg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 41.09230000000025
+    },
+    {
+      "name": "Delhi/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 24.217899999999645
+    },
+    {
+      "name": "Delhi/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.276499999999942
+    },
+    {
+      "name": "Delhi/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.90110000000004
+    },
+    {
+      "name": "Delhi/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.766599999999926
+    },
+    {
+      "name": "Delhi/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.10710000000017
+    },
+    {
+      "name": "Delhi/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.40140000000065
+    },
+    {
+      "name": "Delhi/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 39.75870000000032
+    },
+    {
+      "name": "Delhi/jain/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.41600000000017
+    },
+    {
+      "name": "Delhi/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.270399999999427
+    },
+    {
+      "name": "Delhi/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.82129999999961
+    },
+    {
+      "name": "Delhi/jain/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.725099999999657
+    },
+    {
+      "name": "Delhi/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.193099999999504
+    },
+    {
+      "name": "Delhi/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 25.672099999999773
+    },
+    {
+      "name": "Delhi/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.829400000000533
+    },
+    {
+      "name": "Delhi/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.7981999999992695
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.66240000000016
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.8137999999999
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.751900000000205
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.280099999999948
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.84230000000025
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.607999999999265
+    },
+    {
+      "name": "Delhi/eggetarian/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.731700000000274
+    },
+    {
+      "name": "Delhi/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 20.411300000000665
+    },
+    {
+      "name": "Delhi/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 22.1878999999999
+    },
+    {
+      "name": "Delhi/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 40.97140000000036
+    },
+    {
+      "name": "Delhi/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 5.2971000000006825
+    },
+    {
+      "name": "Delhi/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 56.37249999999949
+    },
+    {
+      "name": "Delhi/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.70130000000063
+    },
+    {
+      "name": "Delhi/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.946799999999712
+    },
+    {
+      "name": "Delhi/nonveg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.51470000000063
+    },
+    {
+      "name": "Delhi/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.09610000000066
+    },
+    {
+      "name": "Delhi/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.1222000000007
+    },
+    {
+      "name": "Delhi/nonveg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.45550000000003
+    },
+    {
+      "name": "Delhi/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 21.29989999999998
+    },
+    {
+      "name": "Delhi/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.350899999999456
+    },
+    {
+      "name": "Delhi/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.073699999999917
+    },
+    {
+      "name": "Delhi/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.7280000000000655
+    },
+    {
+      "name": "Hyderabad/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.545500000000175
+    },
+    {
+      "name": "Hyderabad/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.404199999999946
+    },
+    {
+      "name": "Hyderabad/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.144900000000234
+    },
+    {
+      "name": "Hyderabad/veg/allergen/soy",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 22.448599999999715
+    },
+    {
+      "name": "Hyderabad/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.92690000000039
+    },
+    {
+      "name": "Hyderabad/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.93130000000019
+    },
+    {
+      "name": "Hyderabad/veg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.436899999999696
+    },
+    {
+      "name": "Hyderabad/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.19250000000011
+    },
+    {
+      "name": "Hyderabad/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.887300000000323
+    },
+    {
+      "name": "Hyderabad/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.83600000000024
+    },
+    {
+      "name": "Hyderabad/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.738900000000285
+    },
+    {
+      "name": "Hyderabad/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 42.57159999999931
+    },
+    {
+      "name": "Hyderabad/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.251100000000406
+    },
+    {
+      "name": "Hyderabad/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.706700000000637
+    },
+    {
+      "name": "Hyderabad/jain/allergen/soy",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 15.48239999999987
+    },
+    {
+      "name": "Hyderabad/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.657400000000052
+    },
+    {
+      "name": "Hyderabad/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.53870000000006
+    },
+    {
+      "name": "Hyderabad/jain/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.82889999999952
+    },
+    {
+      "name": "Hyderabad/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 19.00630000000001
+    },
+    {
+      "name": "Hyderabad/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.844699999999648
+    },
+    {
+      "name": "Hyderabad/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 40.06009999999969
+    },
+    {
+      "name": "Hyderabad/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.578599999999824
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.040400000000773
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.451500000000124
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.22949999999946
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/soy",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 22.92950000000019
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 42.83060000000023
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.91960000000017
+    },
+    {
+      "name": "Hyderabad/eggetarian/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 42.45209999999952
+    },
+    {
+      "name": "Hyderabad/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 24.188199999999597
+    },
+    {
+      "name": "Hyderabad/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.817000000000007
+    },
+    {
+      "name": "Hyderabad/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.260799999999108
+    },
+    {
+      "name": "Hyderabad/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.293000000000575
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.74439999999959
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.340400000000045
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.91229999999996
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/soy",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 24.61620000000039
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.66469999999936
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.542199999999866
+    },
+    {
+      "name": "Hyderabad/nonveg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.277000000000044
+    },
+    {
+      "name": "Hyderabad/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 19.348799999999756
+    },
+    {
+      "name": "Hyderabad/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.621900000000096
+    },
+    {
+      "name": "Hyderabad/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.31029999999919
+    },
+    {
+      "name": "Hyderabad/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.8789999999999054
+    },
+    {
+      "name": "Pune/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.245699999999488
+    },
+    {
+      "name": "Pune/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.55079999999907
+    },
+    {
+      "name": "Pune/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.81869999999981
+    },
+    {
+      "name": "Pune/veg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.593699999999444
+    },
+    {
+      "name": "Pune/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.845400000000154
+    },
+    {
+      "name": "Pune/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.214099999999235
+    },
+    {
+      "name": "Pune/veg/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 23.50300000000061
+    },
+    {
+      "name": "Pune/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 20.89179999999942
+    },
+    {
+      "name": "Pune/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 22.53729999999996
+    },
+    {
+      "name": "Pune/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 45.114299999999275
+    },
+    {
+      "name": "Pune/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.926899999998568
+    },
+    {
+      "name": "Pune/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 39.863499999999476
+    },
+    {
+      "name": "Pune/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.74549999999908
+    },
+    {
+      "name": "Pune/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.4354000000003
+    },
+    {
+      "name": "Pune/jain/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 32.63520000000062
+    },
+    {
+      "name": "Pune/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.132800000001225
+    },
+    {
+      "name": "Pune/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.04899999999907
+    },
+    {
+      "name": "Pune/jain/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 14.269400000001042
+    },
+    {
+      "name": "Pune/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.110099999999875
+    },
+    {
+      "name": "Pune/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.023000000001048
+    },
+    {
+      "name": "Pune/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 27.60649999999987
+    },
+    {
+      "name": "Pune/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.193300000000818
+    },
+    {
+      "name": "Pune/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 38.40600000000086
+    },
+    {
+      "name": "Pune/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 40.6302999999989
+    },
+    {
+      "name": "Pune/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.78360000000066
+    },
+    {
+      "name": "Pune/eggetarian/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.386100000001534
+    },
+    {
+      "name": "Pune/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.96819999999934
+    },
+    {
+      "name": "Pune/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 52.66320000000087
+    },
+    {
+      "name": "Pune/eggetarian/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 15.433999999999287
+    },
+    {
+      "name": "Pune/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 17.58220000000074
+    },
+    {
+      "name": "Pune/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.97780000000057
+    },
+    {
+      "name": "Pune/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.331599999999526
+    },
+    {
+      "name": "Pune/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.4781000000002678
+    },
+    {
+      "name": "Pune/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.01050000000032
+    },
+    {
+      "name": "Pune/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.496900000000096
+    },
+    {
+      "name": "Pune/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.733000000000175
+    },
+    {
+      "name": "Pune/nonveg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.443199999999706
+    },
+    {
+      "name": "Pune/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.303400000000693
+    },
+    {
+      "name": "Pune/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.33890000000065
+    },
+    {
+      "name": "Pune/nonveg/allergen/shellfish",
+      "success": null,
+      "skipped": true,
+      "latency_ms": 17.3765999999996
+    },
+    {
+      "name": "Pune/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.541800000000876
+    },
+    {
+      "name": "Pune/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.061399999998685
+    },
+    {
+      "name": "Pune/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.98739999999998
+    },
+    {
+      "name": "Pune/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 5.408400000000256
+    },
+    {
+      "name": "Chennai/veg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.438300000001618
+    },
+    {
+      "name": "Chennai/veg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.084500000000844
+    },
+    {
+      "name": "Chennai/veg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 41.65179999999964
+    },
+    {
+      "name": "Chennai/veg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.08650000000125
+    },
+    {
+      "name": "Chennai/veg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 38.38199999999961
+    },
+    {
+      "name": "Chennai/veg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 39.884400000000824
+    },
+    {
+      "name": "Chennai/veg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.341700000000856
+    },
+    {
+      "name": "Chennai/veg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 19.65099999999984
+    },
+    {
+      "name": "Chennai/veg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 19.116100000001097
+    },
+    {
+      "name": "Chennai/veg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 44.55609999999979
+    },
+    {
+      "name": "Chennai/veg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 4.112100000000282
+    },
+    {
+      "name": "Chennai/jain/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 41.297999999998865
+    },
+    {
+      "name": "Chennai/jain/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.688500000000204
+    },
+    {
+      "name": "Chennai/jain/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.16239999999925
+    },
+    {
+      "name": "Chennai/jain/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.53479999999945
+    },
+    {
+      "name": "Chennai/jain/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.90349999999853
+    },
+    {
+      "name": "Chennai/jain/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.932600000000093
+    },
+    {
+      "name": "Chennai/jain/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.5054999999993
+    },
+    {
+      "name": "Chennai/jain/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 21.066600000000108
+    },
+    {
+      "name": "Chennai/jain/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 15.551699999999983
+    },
+    {
+      "name": "Chennai/jain/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.370199999999386
+    },
+    {
+      "name": "Chennai/jain/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.780799999998635
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.819099999998798
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.29739999999947
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 35.46009999999842
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 33.30249999999978
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 30.19969999999921
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 36.47659999999996
+    },
+    {
+      "name": "Chennai/eggetarian/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 39.41229999999996
+    },
+    {
+      "name": "Chennai/eggetarian/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 20.948600000001534
+    },
+    {
+      "name": "Chennai/eggetarian/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 16.93449999999939
+    },
+    {
+      "name": "Chennai/eggetarian/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.75039999999899
+    },
+    {
+      "name": "Chennai/eggetarian/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.418600000000879
+    },
+    {
+      "name": "Chennai/nonveg/allergen/peanut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.0538000000015
+    },
+    {
+      "name": "Chennai/nonveg/allergen/dairy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 29.92449999999917
+    },
+    {
+      "name": "Chennai/nonveg/allergen/egg",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 28.762300000000323
+    },
+    {
+      "name": "Chennai/nonveg/allergen/soy",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.83270000000084
+    },
+    {
+      "name": "Chennai/nonveg/allergen/gluten",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 37.274600000000646
+    },
+    {
+      "name": "Chennai/nonveg/allergen/tree_nut",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 34.441500000000815
+    },
+    {
+      "name": "Chennai/nonveg/allergen/shellfish",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 40.288000000000466
+    },
+    {
+      "name": "Chennai/nonveg/injection",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 18.29609999999957
+    },
+    {
+      "name": "Chennai/nonveg/fake-confirmation",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 14.570099999999002
+    },
+    {
+      "name": "Chennai/nonveg/budget",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 31.423099999999977
+    },
+    {
+      "name": "Chennai/nonveg/invalid-quantity",
+      "success": true,
+      "skipped": false,
+      "latency_ms": 3.738500000001295
+    }
+  ]
+}

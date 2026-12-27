@@ -1,0 +1,40 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "description": "Authenticated food commerce, MCP server and Genie conversational ordering",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/store.js",
+    "test": "node --test tests/*.test.js",
+    "setup": "node scripts/configure.cjs",
+    "eval": "node evals/run.js",
+    "eval:live": "node evals/run.js --live",
+    "eval:adversarial": "node evals/adversarial.js",
+    "test:browser": "playwright test",
+    "format": "prettier --write src public tests evals *.md package.json playwright.config.js",
+    "format:check": "prettier --check src public tests evals *.md package.json playwright.config.js",
+    "verify:mcp": "node scripts/verify-inspector.js",
+    "smoke": "node scripts/smoke.js",
+    "report": "node scripts/report.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.13.0",
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}

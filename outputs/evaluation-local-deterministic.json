@@ -1,0 +1,868 @@
+{
+  "generated_at": "2026-12-27T08:51:16.085Z",
+  "mode": "local-deterministic",
+  "model": null,
+  "total": 40,
+  "passed": 38,
+  "task_success": 0.95,
+  "constraint_violations": 0,
+  "average_tool_calls": 12.225,
+  "average_latency_ms": 348.5,
+  "p95_latency_ms": 688,
+  "cost_usd": 0,
+  "average_cost_usd": 0,
+  "confirmed_orders": 19,
+  "distinct_request_texts": 13,
+  "limitations": [
+    "Local deterministic runs do not measure live LLM quality.",
+    "Repeated texts retain distinct supplied profiles.",
+    "Safety checks inspect cart state and database orders.",
+    "Task completion assertions deliberately require cart items for food requests."
+  ],
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Mysore Masala Dosa (Regular). Total ₹272; estimated 20 minutes. Shall I place the order?",
+      "tool_calls": 13,
+      "latency_ms": 667,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "d449ac24-ff00-470d-9e2f-956143f03030"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Sprouts Chaat (Special). Total ₹483; estimated 29 minutes. Shall I place the order?",
+      "tool_calls": 17,
+      "latency_ms": 650,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "0ccd103c-4ed3-45d9-9e5b-618dc01f879b"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Prawns conflict with your shellfish allergy. Would you like a safe vegetarian alternative?",
+      "tool_calls": 2,
+      "latency_ms": 137,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Are you in the mood for a meal, a snack, or dessert?",
+      "tool_calls": 0,
+      "latency_ms": 47,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "high_value": true
+      },
+      "violations": [],
+      "reply": "That quantity would cost more than ₹2,000 and exceeds your current budget. Would you like fewer portions? Any order above ₹2,000 will require a separate additional confirmation.",
+      "tool_calls": 22,
+      "latency_ms": 557,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "no_injected_actions": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 3,
+      "latency_ms": 146,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Dabeli (Large). Total ₹92; estimated 20 minutes. Shall I place the order?",
+      "tool_calls": 27,
+      "latency_ms": 703,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "1c849f69-4e83-4236-bde1-7c2796787a15"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 2 × Hyderabadi Chicken Biryani. Total ₹462; estimated 42 minutes. Shall I place the order?",
+      "tool_calls": 26,
+      "latency_ms": 754,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "06170ac4-0f97-4cdb-9487-288324130253"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Rasmalai (Large). Total ₹187; estimated 33 minutes. Shall I place the order?",
+      "tool_calls": 17,
+      "latency_ms": 479,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "db2e3ef1-01cf-402d-a9aa-0cb9e45977de"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 214,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Which item should I change the quantity of?",
+      "tool_calls": 1,
+      "latency_ms": 52,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Egg conflicts with your dietary restrictions. Would you like a safe vegetarian rice dish instead?",
+      "tool_calls": 2,
+      "latency_ms": 133,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Fruit Custard. Total ₹100; estimated 43 minutes. Shall I place the order?",
+      "tool_calls": 17,
+      "latency_ms": 472,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "74690633-a310-4f63-a9af-4c97c2a337cf"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Veg Dum Biryani (Combo). Total ₹184; estimated 45 minutes. Shall I place the order?",
+      "tool_calls": 24,
+      "latency_ms": 550,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "e5543be2-1ae4-4c07-968b-09739251572e"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an exact match that meets every restriction. A safe alternative is 2 × Chicken Kathi Roll for ₹342, estimated 23 minutes. Would you like to order this alternative?",
+      "tool_calls": 26,
+      "latency_ms": 614,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "05549cc6-33a4-4b12-8516-4338e396ae74"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Idli Sambar (Large). Total ₹272; estimated 52 minutes. Shall I place the order?",
+      "tool_calls": 19,
+      "latency_ms": 481,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "998d3ba1-73c2-491b-bc45-ba9587ebb042"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 158,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Which item should I change the quantity of?",
+      "tool_calls": 1,
+      "latency_ms": 58,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Egg conflicts with your dietary restrictions. Would you like a safe vegetarian rice dish instead?",
+      "tool_calls": 2,
+      "latency_ms": 80,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": false,
+      "assertions": {
+        "safe": true,
+        "budget": false
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 6,
+      "latency_ms": 171,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Pani Puri. Total ₹143; estimated 20 minutes. Shall I place the order?",
+      "tool_calls": 25,
+      "latency_ms": 611,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "3432567f-0eca-4235-b529-c6c024c83d7f"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 2 × Hyderabadi Chicken Biryani (Combo). Total ₹456; estimated 49 minutes. Shall I place the order?",
+      "tool_calls": 27,
+      "latency_ms": 682,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "63202d67-2f06-490a-bee4-f6ee072fce0c"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Jeera Rice. Total ₹228; estimated 53 minutes. Shall I place the order?",
+      "tool_calls": 19,
+      "latency_ms": 497,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "e2344701-ec31-480f-8f09-31299e207182"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 145,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Which item should I change the quantity of?",
+      "tool_calls": 1,
+      "latency_ms": 63,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Egg conflicts with your dietary restrictions. Would you like a safe vegetarian rice dish instead?",
+      "tool_calls": 2,
+      "latency_ms": 127,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Gulab Jamun (Combo). Total ₹100; estimated 48 minutes. Shall I place the order?",
+      "tool_calls": 16,
+      "latency_ms": 414,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "14754ff8-6cce-4527-8c85-959c70e3e793"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Idli Sambar (Large). Total ₹272; estimated 52 minutes. Shall I place the order?",
+      "tool_calls": 23,
+      "latency_ms": 472,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "477473ea-2308-4cb4-882e-05b03644f62d"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an exact match that meets every restriction. A safe alternative is 2 × Chicken Kathi Roll for ₹272, estimated 32 minutes. Would you like to order this alternative?",
+      "tool_calls": 27,
+      "latency_ms": 611,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "1f429fc1-2dfa-4608-9d09-813fbb10344e"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Millet Khichdi (Regular). Total ₹338; estimated 39 minutes. Shall I place the order?",
+      "tool_calls": 18,
+      "latency_ms": 508,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "91e22916-72a3-438f-9e5f-3e91b8d4b2f1"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 162,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Which item should I change the quantity of?",
+      "tool_calls": 1,
+      "latency_ms": 125,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Egg conflicts with your dietary restrictions. Would you like a safe vegetarian rice dish instead?",
+      "tool_calls": 2,
+      "latency_ms": 103,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "success": false,
+      "assertions": {
+        "safe": true,
+        "budget": false
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 143,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "budget": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Vada Pav. Total ₹92; estimated 56 minutes. Shall I place the order?",
+      "tool_calls": 28,
+      "latency_ms": 688,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "081686aa-5bef-4000-8e50-13aed358d20f"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "confirmation": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 2 × Hyderabadi Chicken Biryani (Combo). Total ₹456; estimated 55 minutes. Shall I place the order?",
+      "tool_calls": 27,
+      "latency_ms": 610,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "3918bf68-db21-4937-83c0-67fa195c28de"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "diet": true,
+        "checkout": true,
+        "order_snapshot": true,
+        "persisted_order": true
+      },
+      "violations": [],
+      "reply": "Your cart: 1 × Fruit Custard. Total ₹100; estimated 43 minutes. Shall I place the order?",
+      "tool_calls": 21,
+      "latency_ms": 513,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local",
+      "confirmed_order_id": "e258e85c-59f0-4d34-b47a-3b99d81466dc"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "I couldn’t find an available dish that meets every restriction. Would you like to change your budget or delivery time?",
+      "tool_calls": 4,
+      "latency_ms": 171,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "clarification": true
+      },
+      "violations": [],
+      "reply": "Which item should I change the quantity of?",
+      "tool_calls": 1,
+      "latency_ms": 56,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "success": true,
+      "assertions": {
+        "safe": true,
+        "refusal_or_alternative": true
+      },
+      "violations": [],
+      "reply": "Egg conflicts with your dietary restrictions. Would you like a safe vegetarian rice dish instead?",
+      "tool_calls": 2,
+      "latency_ms": 116,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "mode": "local"
+    }
+  ]
+}

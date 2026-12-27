@@ -1,0 +1,8 @@
+node_modules/
+var/
+.env
+work/
+*.log
+test-results/
+outputs/browser-report/
+outputs/*.zip
