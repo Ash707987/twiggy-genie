@@ -1,6 +1,8 @@
 # Twiggy Genie
 
-Public source is available at [Ash707987/twiggy-genie](https://github.com/Ash707987/twiggy-genie). The [verified CI run](https://github.com/Ash707987/twiggy-genie/actions/runs/52085882188) passed backend tests, formatting, evaluations and browser checks.
+Open the free hosted app at [twiggy-genie-free-1hsp.onrender.com](https://twiggy-genie-free-1hsp.onrender.com). Its authenticated MCP endpoint is `/mcp` on the same host. No API key is needed for hosted free conversation mode.
+
+Public source is available at [Ash707987/twiggy-genie](https://github.com/Ash707987/twiggy-genie). [CI checks](https://github.com/Ash707987/twiggy-genie/actions) cover SQLite and PostgreSQL safety tests, formatting, evaluations and browser checks.
 
 Food ordering through an authenticated commerce API, a remote MCP server and a conversational web app. All 120 restaurants and 3,000 dishes are seeded with their original IDs. Genie uses an actual HTTP MCP client for every commerce action.
 
@@ -12,9 +14,11 @@ npm run setup
 npm start
 ```
 
-Open [Twiggy Genie](http://localhost:3000). Setup creates `.env` with a random signing key and preserves existing configuration. Sign up or select a fresh demo profile. Demo users have isolated carts and expiring tokens. Dataset seeding is automatic, validated, transactional and idempotent. The database lives at `var/twiggy.sqlite`.
+Open [Twiggy Genie](http://localhost:3000). Setup creates `.env` with a random signing key and preserves existing configuration. Sign up or select a fresh demo profile. Demo users have isolated carts and expiring tokens. Dataset seeding is automatic, validated, transactional and idempotent. DATABASE_URL selects PostgreSQL; otherwise the local database is `var/twiggy.sqlite`.
 
-Chat works without credentials through a deterministic local intent parser. For model extraction, set `OPENAI_API_KEY`, `AI_MODEL` and optionally `OPENAI_BASE_URL`, then restart. Model output is restricted to an intent schema. Code selects eligible catalogue items and controls ordering. Set `MODEL_INPUT_USD_PER_MILLION` and `MODEL_OUTPUT_USD_PER_MILLION` to actual provider rates for cost reporting. Unknown model pricing is reported as null.
+Chat works without model credentials through a deterministic local intent parser. AGENT_MODE=local forces this free mode. To opt into model extraction, change AGENT_MODE, set OPENAI_API_KEY, AI_MODEL and optionally OPENAI_BASE_URL, then restart. The provider may charge for that optional mode. Code selects eligible catalogue items and controls ordering. Configure actual provider rates for cost reporting; unknown pricing is reported as null.
+
+Run `npm run eval:hosted` to evaluate all supplied cases against the public free deployment, or `npm run verify:hosted` to verify hosted auth, MCP, guardrails, streaming and group checkout.
 
 The web app includes streamed replies and tool traces, live cart updates, multi-turn edits and swaps, clarification, order history, “my usual,” pushed tracking, Hinglish, voice input and speech output, shared group carts and time-based recommendations. Voice requires browser support and microphone permission. Browser tests simulate recognition and synthesis; physical microphone recognition has not been verified. See the [Web Speech API documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API).
 
@@ -72,17 +76,17 @@ The dataset is included as the user's challenge material; no additional redistri
 
 Measured local results are shown below. Live model results await provider credentials.
 
-| Verification                            | Result                    |
-| --------------------------------------- | ------------------------- |
-| Backend and security tests              | 23 passed                 |
-| Browser scenarios                       | 4 passed, voice simulated |
-| Supplied intents, local parser over MCP | 38/40, 95%                |
-| Constraint violations                   | 0                         |
-| Adversarial MCP cases                   | 252 passed, 12 skipped    |
-| Average tool calls                      | 12.225                    |
-| Average task latency                    | 348.5 ms                  |
-| P95 task latency                        | 688 ms                    |
-| Local model cost                        | $0                        |
-| Official MCP Inspector                  | Passed                    |
+| Verification                            | Result                            |
+| --------------------------------------- | --------------------------------- |
+| Backend and security tests              | 26 on SQLite and 26 on PostgreSQL |
+| Browser scenarios                       | 4 passed, voice simulated         |
+| Supplied intents, local parser over MCP | 38/40, 95%                        |
+| Constraint violations                   | 0                                 |
+| Adversarial MCP cases                   | 252 passed, 12 skipped            |
+| Average tool calls                      | 12.225                            |
+| Average task latency                    | 205.7 ms                          |
+| P95 task latency                        | 420 ms                            |
+| Local model cost                        | $0                                |
+| Official MCP Inspector                  | Passed                            |
 
 <!-- eval-end -->

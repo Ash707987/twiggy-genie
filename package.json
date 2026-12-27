@@ -17,7 +17,9 @@
     "format:check": "prettier --check src public tests evals *.md package.json playwright.config.js",
     "verify:mcp": "node scripts/verify-inspector.js",
     "smoke": "node scripts/smoke.js",
-    "report": "node scripts/report.js"
+    "report": "node scripts/report.js",
+    "eval:hosted": "node evals/run.js --base-url https://twiggy-genie-free-1hsp.onrender.com",
+    "verify:hosted": "node scripts/verify-hosted.js https://twiggy-genie-free-1hsp.onrender.com"
   },
   "keywords": [],
   "author": "",

@@ -1,6 +1,6 @@
 # Security and ordering guarantees
 
-Identity comes from verified expiring JWTs. Callers cannot select another user's identity through tool arguments. Passwords use bcrypt and SQL arguments are parameterized. Production requires a stable random JWT secret. The challenge's public evaluation-token route creates fresh isolated users.
+Identity comes from verified expiring JWTs. Callers cannot select another user's identity through tool arguments. Passwords use bcrypt and SQL arguments are parameterized. JWT signing uses an explicit random secret or HKDF with a separate signing context derived from the protected database credential. The challenge's public evaluation-token route creates fresh isolated users.
 
 Catalogue descriptions are omitted from search results. Catalogue text cannot authorize transactions. Every write rechecks diet, allergens, budget, location and availability. Allergy aliases cover supplied labels. Missing allergen metadata fails closed. Labels are authoritative dataset metadata; the app cannot establish real kitchen cross-contamination practices.
 

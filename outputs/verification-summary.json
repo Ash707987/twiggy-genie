@@ -1,8 +1,43 @@
 {
-  "generated_at": "2026-12-27T09:11:17.969Z",
+  "generated_at": "2026-12-27T10:10:57.556Z",
   "backend_tests": {
-    "passed": 23,
-    "failed": 0
+    "passed": 26,
+    "failed": 0,
+    "postgres_passed": 26,
+    "sqlite_passed": 26
+  },
+  "hosted": {
+    "generated_at": "2026-12-27T10:03:04.922Z",
+    "url": "https://twiggy-genie-free-1hsp.onrender.com",
+    "checks": {
+      "health": true,
+      "web_app_served": true,
+      "required_typed_mcp_tools": true,
+      "forged_confirmation_rejected": true,
+      "diet_trap_rejected": true,
+      "allergen_trap_rejected": true,
+      "budget_trap_rejected": true,
+      "chat_preview": true,
+      "no_order_before_approval": true,
+      "confirmed_chat_checkout": true,
+      "confirmation_replay_rejected": true,
+      "cross_user_order_isolation": true,
+      "live_tracking_sse": true,
+      "streamed_chat_and_tool_trace": true,
+      "group_invite": true,
+      "group_checkout": true,
+      "signup": true,
+      "login": true
+    },
+    "mode": "local",
+    "plan": "free",
+    "database": "Neon PostgreSQL",
+    "total_duration_ms": 25607
+  },
+  "hosted_evaluation": {
+    "passed": 38,
+    "total": 40,
+    "violations": 0
   },
   "browser_tests": {
     "passed": 4,
@@ -38,7 +73,6 @@
   },
   "unverified": [
     "Live LLM provider and benchmark",
-    "Hosted endpoint pending Render payment setup and reviewed deployment approval",
     "Physical microphone recognition"
   ],
   "failed_official_cases": [

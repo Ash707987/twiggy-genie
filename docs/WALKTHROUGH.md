@@ -10,4 +10,4 @@ Discuss a real development failure. The agent returned an asynchronous preview p
 
 Discuss the two measured dessert failures honestly. No eligible dessert restaurant exists in those cities under the supplied data. The agent does not invent inventory. Strict task-success retains the failures. Local deterministic results are separate from live model quality, latency and cost, which need provider credentials.
 
-Be ready to explain SQLite's single-instance requirement, ETA assumptions, per-user authorization, prompt injection isolation, transactions, group fingerprints and cost measurement. Do not claim a public deployment, live model benchmark or physical microphone test before verification.
+Be ready to explain free Render and Neon deployment, PostgreSQL transactions, SQLite fallback, ETA assumptions, per-user authorization, prompt injection isolation, group fingerprints and cost measurement. Hosted functionality is verified in outputs/hosted-verification.json. Free mode uses a deterministic parser. Live model quality and physical microphone recognition remain unmeasured.

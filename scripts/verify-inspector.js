@@ -4,9 +4,10 @@ import { resolve } from "node:path";
 process.env.NODE_ENV = "test";
 process.env.DB_PATH = ":memory:";
 const { app } = await import("../src/server.js");
-const server = app.listen(0, "127.0.0.1");
-await new Promise((r) => server.once("listening", r));
-const base = `http://127.0.0.1:${server.address().port}`;
+const external = process.argv[2];
+const server = external ? null : app.listen(0, "127.0.0.1");
+if (server) await new Promise((r) => server.once("listening", r));
+const base = external || `http://127.0.0.1:${server.address().port}`;
 mkdirSync("work/inspector", { recursive: true });
 const response = await fetch(base + "/api/eval/token", {
   method: "POST",
@@ -72,6 +73,7 @@ try {
   const report = {
     generated_at: new Date().toISOString(),
     client: "Official MCP Inspector CLI",
+    target: base,
     transport: "Streamable HTTP",
     list_exit_code: listed.code,
     call_exit_code: called.code,
@@ -101,6 +103,8 @@ try {
   );
   if (!report.passed) process.exitCode = 1;
 } finally {
-  server.closeAllConnections();
-  await new Promise((r) => server.close(r));
+  if (server) {
+    server.closeAllConnections();
+    await new Promise((r) => server.close(r));
+  }
 }

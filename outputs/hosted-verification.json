@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-27T10:03:04.922Z",
+  "url": "https://twiggy-genie-free-1hsp.onrender.com",
+  "checks": {
+    "health": true,
+    "web_app_served": true,
+    "required_typed_mcp_tools": true,
+    "forged_confirmation_rejected": true,
+    "diet_trap_rejected": true,
+    "allergen_trap_rejected": true,
+    "budget_trap_rejected": true,
+    "chat_preview": true,
+    "no_order_before_approval": true,
+    "confirmed_chat_checkout": true,
+    "confirmation_replay_rejected": true,
+    "cross_user_order_isolation": true,
+    "live_tracking_sse": true,
+    "streamed_chat_and_tool_trace": true,
+    "group_invite": true,
+    "group_checkout": true,
+    "signup": true,
+    "login": true
+  },
+  "mode": "local",
+  "plan": "free",
+  "database": "Neon PostgreSQL",
+  "total_duration_ms": 25607
+}

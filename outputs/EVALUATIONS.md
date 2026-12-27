@@ -1,6 +1,6 @@
 # Measured evaluation results
 
-These results were generated locally on 2026-12-27T08:51:16.085Z. The conversation agent used the deterministic local parser and actual authenticated HTTP MCP calls. No live model was invoked.
+These results were generated locally on 2026-12-27T09:57:25.387Z. The conversation agent used the deterministic local parser and actual authenticated HTTP MCP calls. No live model was invoked.
 
 | Metric | Observed result |
 | --- | --- |
@@ -10,8 +10,8 @@ These results were generated locally on 2026-12-27T08:51:16.085Z. The conversati
 | Confirmed orders | 19 |
 | Constraint violations | 0 |
 | Average tool calls per supplied task | 12.225 |
-| Average complete task latency | 348.5 ms |
-| P95 complete task latency | 688 ms |
+| Average complete task latency | 205.7 ms |
+| P95 complete task latency | 420 ms |
 | Local model cost | $0 |
 | Adversarial cases passed | 252 |
 | Adversarial cases skipped | 12 |
@@ -28,4 +28,4 @@ Case 34 requests a dessert under ₹150 in Hyderabad. There are 0 open dessert r
 
 No inventory, prices or expected outcomes were changed to improve the score. Safe refusals are distinct from completed ordering tasks. The scorer uses supplied expectations and recorded application state. It is not an independent measure of all possible conversational behavior. Repeated request texts and the absence of a live model limit generalization.
 
-Run `npm run eval`, `npm run eval:adversarial` and `npm run verify:mcp` to reproduce. Run `npm run eval:live` after configuring a provider key. Live evaluation refuses to run without a key, records model and token usage, and reports unknown pricing as null. Physical microphone recognition and public deployment are unverified.
+Run `npm run eval`, `npm run eval:adversarial` and `npm run verify:mcp` to reproduce. Run `npm run eval:live` after configuring a provider key. Live evaluation refuses to run without a key, records model and token usage, and reports unknown pricing as null. Physical microphone recognition is unverified. Hosted checks and evaluation are recorded separately.

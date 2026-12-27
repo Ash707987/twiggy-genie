@@ -9,7 +9,8 @@ test("model extraction cannot widen persisted constraints during a quantity edit
   await new Promise((r) => server.once("listening", r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const originalFetch = globalThis.fetch,
-    oldBase = process.env.OPENAI_BASE_URL;
+    oldBase = process.env.OPENAI_BASE_URL,
+    previousMode = process.env.AGENT_MODE;
   async function req(path, token, body) {
     const r = await fetch(base + path, {
       method: "POST",
@@ -49,6 +50,7 @@ test("model extraction cannot widen persisted constraints during a quantity edit
     assert.ok(chosen);
     await req("/api/tools/add_to_cart", t, { dish_id: chosen.id, quantity: 1 });
     process.env.OPENAI_API_KEY = "test-only-placeholder";
+    process.env.AGENT_MODE = "llm";
     process.env.OPENAI_BASE_URL = "https://mock-provider.invalid/v1";
     globalThis.fetch = async (url, options) =>
       String(url).startsWith("https://mock-provider.invalid")
@@ -83,6 +85,8 @@ test("model extraction cannot widen persisted constraints during a quantity edit
     assert.equal(p.request.diet, "veg");
   } finally {
     globalThis.fetch = originalFetch;
+    if (previousMode === undefined) delete process.env.AGENT_MODE;
+    else process.env.AGENT_MODE = previousMode;
     delete process.env.OPENAI_API_KEY;
     if (oldBase === undefined) delete process.env.OPENAI_BASE_URL;
     else process.env.OPENAI_BASE_URL = oldBase;

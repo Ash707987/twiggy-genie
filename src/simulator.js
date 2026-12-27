@@ -27,11 +27,20 @@ export async function simulateOrder(order, now = Date.now()) {
   return stages[step];
 }
 export function startSimulator() {
+  let running = false;
   const timer = setInterval(async () => {
-    for (const order of await db
-      .prepare("SELECT * FROM orders WHERE cancelled=0 AND created>?")
-      .all(Date.now() - 180000))
-      await simulateOrder(order);
+    if (running) return;
+    running = true;
+    try {
+      for (const order of await db
+        .prepare("SELECT * FROM orders WHERE cancelled=0 AND created>?")
+        .all(Date.now() - 180000))
+        await simulateOrder(order);
+    } catch {
+      console.error("ORDER_SIMULATOR_RETRY_PENDING");
+    } finally {
+      running = false;
+    }
   }, 1000);
   timer.unref();
   return () => clearInterval(timer);
