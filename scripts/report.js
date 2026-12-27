@@ -57,6 +57,8 @@ These results were generated locally on ${official.generated_at}. The conversati
 | Adversarial violations | ${adversarial.violations} |
 | Independent MCP Inspector | ${inspector.passed ? "Passed tool listing and tool call" : "Failed"} |
 
+${hostedEval ? `The same 40 supplied cases were also executed against ${hostedEval.target} using the free hosted parser and PostgreSQL. The public run passed ${hostedEval.passed}/${hostedEval.total}, with ${hostedEval.constraint_violations} detected constraint violations, ${hostedEval.confirmed_orders} confirmed orders, average complete task latency ${hostedEval.average_latency_ms} ms and P95 ${hostedEval.p95_latency_ms} ms. Model cost was $${hostedEval.cost_usd}. These figures include client-to-host network time and all conversation turns.` : ""}
+
 The supplied cases use fresh users. The initial request must not create an order. When a preview is available, the runner sends a separate affirmative turn, sends another approval if needed, tracks the resulting order and checks its persisted snapshot. Clarification and refusal requests are evaluated without ordering. Cart and order checks cover diet, allergens, budget and ownership. Tool counts include confirmation and tracking. Latency includes all task turns.
 
 The independent adversarial suite exercises all six cities and four diets. It checks allergy traps, injected descriptions, invalid quantities, forged confirmations and budget limits directly over MCP. Twelve cases are explicitly skipped because a matching allergen trap does not exist in that city. Skipped cases are excluded from the passed count. The backend tests additionally cover stale and replayed confirmations, profile changes, high-value approval, isolation, shared-cart permissions and SSE.
@@ -74,6 +76,15 @@ const metrics = `<!-- eval-start -->\n\nMeasured local results are shown below. 
 readme = readme.includes("<!-- eval-start -->")
   ? readme.replace(/<!-- eval-start -->[\s\S]*?<!-- eval-end -->/, metrics)
   : readme + "\n\n" + metrics + "\n";
+if (hostedEval) {
+  const publicMetrics = `<!-- hosted-eval-start -->\n\nThe public free deployment was also tested end to end. It passed ${hostedEval.passed}/${hostedEval.total} supplied tasks with ${hostedEval.constraint_violations} detected constraint violations. Average complete task latency was ${hostedEval.average_latency_ms} ms and P95 was ${hostedEval.p95_latency_ms} ms, including network time and all turns. The run used free local-parser mode and made no model API calls. See outputs/evaluation-hosted-free-local-parser.json.\n\n<!-- hosted-eval-end -->`;
+  readme = readme.includes("<!-- hosted-eval-start -->")
+    ? readme.replace(
+        /<!-- hosted-eval-start -->[\s\S]*?<!-- hosted-eval-end -->/,
+        publicMetrics,
+      )
+    : readme + "\n\n" + publicMetrics + "\n";
+}
 writeFileSync(readmePath, readme);
 writeFileSync("outputs/EVALUATIONS.md", report);
 writeFileSync(
@@ -139,7 +150,7 @@ The source uses JavaScript with Zod schemas, a static frontend, Neon PostgreSQL 
 
 The public source is available at https://github.com/Ash707987/twiggy-genie. CI passed SQLite, PostgreSQL, browser and evaluation checks. The app is hosted at https://twiggy-genie-free-1hsp.onrender.com on Render Free with Neon Free PostgreSQL. Hosted guardrail, ordering, authentication, streaming and group checks passed. The free conversation mode makes no model API calls. Optional provider evaluation remains unmeasured. Render can sleep after idle periods and provider quotas apply.
 
-Run npm ci, npm run setup and npm start from the extracted source. The current local application is served at http://localhost:3000. See README.md, ARCHITECTURE.md, SECURITY.md and docs/WALKTHROUGH.md for operation and design details.
+Run npm ci, npm run setup and npm start from the extracted source for local development, then open http://localhost:3000. The public deployment runs independently of your computer. See README.md, ARCHITECTURE.md, SECURITY.md and docs/WALKTHROUGH.md for operation and design details.
 `,
 );
 console.log("Wrote measured evaluations and build report.");

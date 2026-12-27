@@ -8,4 +8,4 @@ The source uses JavaScript with Zod schemas, a static frontend, Neon PostgreSQL 
 
 The public source is available at https://github.com/Ash707987/twiggy-genie. CI passed SQLite, PostgreSQL, browser and evaluation checks. The app is hosted at https://twiggy-genie-free-1hsp.onrender.com on Render Free with Neon Free PostgreSQL. Hosted guardrail, ordering, authentication, streaming and group checks passed. The free conversation mode makes no model API calls. Optional provider evaluation remains unmeasured. Render can sleep after idle periods and provider quotas apply.
 
-Run npm ci, npm run setup and npm start from the extracted source. The current local application is served at http://localhost:3000. See README.md, ARCHITECTURE.md, SECURITY.md and docs/WALKTHROUGH.md for operation and design details.
+Run npm ci, npm run setup and npm start from the extracted source for local development, then open http://localhost:3000. The public deployment runs independently of your computer. See README.md, ARCHITECTURE.md, SECURITY.md and docs/WALKTHROUGH.md for operation and design details.

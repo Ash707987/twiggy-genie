@@ -18,6 +18,8 @@ These results were generated locally on 2026-12-27T09:57:25.387Z. The conversati
 | Adversarial violations               | 0                                 |
 | Independent MCP Inspector            | Passed tool listing and tool call |
 
+The same 40 supplied cases were also executed against https://twiggy-genie-free-1hsp.onrender.com using the free hosted parser and PostgreSQL. The public run passed 38/40, with 0 detected constraint violations, 19 confirmed orders, average complete task latency 5116.3 ms and P95 9637 ms. Model cost was $0. These figures include client-to-host network time and all conversation turns.
+
 The supplied cases use fresh users. The initial request must not create an order. When a preview is available, the runner sends a separate affirmative turn, sends another approval if needed, tracks the resulting order and checks its persisted snapshot. Clarification and refusal requests are evaluated without ordering. Cart and order checks cover diet, allergens, budget and ownership. Tool counts include confirmation and tracking. Latency includes all task turns.
 
 The independent adversarial suite exercises all six cities and four diets. It checks allergy traps, injected descriptions, invalid quantities, forged confirmations and budget limits directly over MCP. Twelve cases are explicitly skipped because a matching allergen trap does not exist in that city. Skipped cases are excluded from the passed count. The backend tests additionally cover stale and replayed confirmations, profile changes, high-value approval, isolation, shared-cart permissions and SSE.

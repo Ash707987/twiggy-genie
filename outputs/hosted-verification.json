@@ -24,5 +24,10 @@
   "mode": "local",
   "plan": "free",
   "database": "Neon PostgreSQL",
-  "total_duration_ms": 25607
+  "total_duration_ms": 25607,
+  "redeploy_checks": {
+    "order_persists_across_redeploy": true,
+    "session_and_profile_persist": true
+  },
+  "redeploy_verified_at": "2026-12-27T10:15:58.982Z"
 }

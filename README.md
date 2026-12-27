@@ -90,3 +90,9 @@ Measured local results are shown below. Live model results await provider creden
 | Official MCP Inspector                  | Passed                            |
 
 <!-- eval-end -->
+
+<!-- hosted-eval-start -->
+
+The public free deployment was also tested end to end. It passed 38/40 supplied tasks with 0 detected constraint violations. Average complete task latency was 5116.3 ms and P95 was 9637 ms, including network time and all turns. The run used free local-parser mode and made no model API calls. See outputs/evaluation-hosted-free-local-parser.json.
+
+<!-- hosted-eval-end -->

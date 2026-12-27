@@ -10,9 +10,10 @@
   "agent_mode": "local",
   "model_api_calls": false,
   "paid_disk_required": false,
-  "verified_code_commit": "9834e5c38700ae130fa37e73448ac63a9ae76160",
-  "ci_url": "https://github.com/Ash707987/twiggy-genie/actions/runs/52091649669",
+  "verified_code_commit": "b70c85fe078009b332dc60687e9e058057444706",
+  "ci_url": "https://github.com/Ash707987/twiggy-genie/actions/runs/52093205285",
   "ci_status": "success",
+  "redeploy_persistence_verified": true,
   "limitations": [
     "Free plan quotas apply",
     "Idle web instances sleep and may take about a minute to wake",
