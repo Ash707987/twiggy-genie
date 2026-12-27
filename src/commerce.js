@@ -47,11 +47,23 @@ export function eta(d, r, p) {
     )
   );
 }
-export function execute(userId, name, args = {}) {
-  const p = effectiveProfile(userId);
-  const dishes = all("dishes"),
-    restaurants = all("restaurants");
-  const c = cart(userId);
+const readOnly = new Set([
+  "search_restaurants",
+  "get_menu",
+  "view_cart",
+  "get_profile",
+  "order_history",
+]);
+export async function execute(userId, name, args = {}) {
+  return readOnly.has(name)
+    ? executeInternal(userId, name, args)
+    : db.transaction(() => executeInternal(userId, name, args));
+}
+async function executeInternal(userId, name, args = {}) {
+  const p = await effectiveProfile(userId);
+  const dishes = await all("dishes"),
+    restaurants = await all("restaurants");
+  const c = await cart(userId);
   const restaurant = (id) => restaurants.find((r) => r.id === id);
   const dish = (id) => {
     const d = dishes.find((x) => x.id === id);
@@ -99,22 +111,23 @@ export function execute(userId, name, args = {}) {
   });
   switch (name) {
     case "set_order_constraints":
-      return { constraints: setConstraints(userId, args) };
+      return { constraints: await setConstraints(userId, args) };
     case "get_profile":
       return { profile: p };
     case "order_history":
       return {
-        orders: db
-          .prepare(
-            "SELECT id,data,created,cancelled FROM orders WHERE user_id=? ORDER BY created DESC LIMIT 20",
-          )
-          .all(userId)
-          .map((o) => ({
-            order_id: o.id,
-            created: o.created,
-            cancelled: !!o.cancelled,
-            ...JSON.parse(o.data),
-          })),
+        orders: (
+          await db
+            .prepare(
+              "SELECT id,data,created,cancelled FROM orders WHERE user_id=? ORDER BY created DESC LIMIT 20",
+            )
+            .all(userId)
+        ).map((o) => ({
+          order_id: o.id,
+          created: o.created,
+          cancelled: !!o.cancelled,
+          ...JSON.parse(o.data),
+        })),
       };
     case "search_restaurants":
       return {
@@ -182,13 +195,13 @@ export function execute(userId, name, args = {}) {
       if (!c.items.some((i) => i.dish_id === args.old_dish_id))
         throw Error("ITEM_NOT_IN_CART");
       validate(items);
-      saveCart(userId, items);
-      return execute(userId, "view_cart");
+      await saveCart(userId, items);
+      return await execute(userId, "view_cart");
     }
     case "view_cart":
       return view();
     case "clear_cart":
-      saveCart(userId, []);
+      await saveCart(userId, []);
       return { cleared: true };
     case "add_to_cart":
     case "update_cart_item":
@@ -202,18 +215,15 @@ export function execute(userId, name, args = {}) {
           name === "add_to_cart" ? i.quantity + args.quantity : args.quantity;
       else items.push({ dish_id: args.dish_id, quantity: args.quantity });
       if (items.length) validate(items);
-      saveCart(userId, items);
-      return execute(userId, "view_cart");
+      await saveCart(userId, items);
+      return await execute(userId, "view_cart");
     }
     case "preview_order": {
       const total = validate(c.items);
       const id = opaque();
-      db.prepare("INSERT INTO confirmations VALUES(?,?,?,?,0)").run(
-        id,
-        userId,
-        c.version,
-        Date.now() + 300000,
-      );
+      await db
+        .prepare("INSERT INTO confirmations VALUES(?,?,?,?,0)")
+        .run(id, userId, c.version, Date.now() + 300000);
       return {
         ...view(),
         confirmation_id: id,
@@ -222,9 +232,8 @@ export function execute(userId, name, args = {}) {
       };
     }
     case "place_order": {
-      db.exec("BEGIN IMMEDIATE");
       try {
-        const f = db
+        const f = await db
           .prepare("SELECT * FROM confirmations WHERE id=? AND user_id=?")
           .get(args.confirmation_id, userId);
         if (
@@ -238,41 +247,40 @@ export function execute(userId, name, args = {}) {
         if (total > 2000 && !args.high_value_approved)
           throw Error("ADDITIONAL_APPROVAL_REQUIRED");
         const id = randomUUID();
-        db.prepare("INSERT INTO orders VALUES(?,?,?,?,0)").run(
-          id,
-          userId,
-          JSON.stringify(view()),
-          Date.now(),
-        );
-        db.prepare("UPDATE confirmations SET consumed=1 WHERE id=?").run(f.id);
-        saveCart(userId, []);
-        db.prepare("DELETE FROM constraints_state WHERE user_id=?").run(userId);
-        db.exec("COMMIT");
+        await db
+          .prepare("INSERT INTO orders VALUES(?,?,?,?,0)")
+          .run(id, userId, JSON.stringify(view()), Date.now());
+        await db
+          .prepare("UPDATE confirmations SET consumed=1 WHERE id=?")
+          .run(f.id);
+        await saveCart(userId, []);
+        await db
+          .prepare("DELETE FROM constraints_state WHERE user_id=?")
+          .run(userId);
         return { order_id: id, status: "PLACED" };
       } catch (e) {
-        db.exec("ROLLBACK");
         throw e;
       }
     }
     case "track_order":
     case "cancel_order": {
-      const o = db
+      const o = await db
         .prepare("SELECT * FROM orders WHERE id=? AND user_id=?")
         .get(args.order_id, userId);
       if (!o) throw Error("ORDER_NOT_FOUND");
-      const status = simulateOrder(o);
+      const status = await simulateOrder(o);
       if (name === "cancel_order") {
         if (!["PLACED", "ACCEPTED"].includes(status))
           throw Error("CANNOT_CANCEL");
-        db.prepare("UPDATE orders SET cancelled=1 WHERE id=?").run(o.id);
-        simulateOrder({ ...o, cancelled: 1 });
+        await db.prepare("UPDATE orders SET cancelled=1 WHERE id=?").run(o.id);
+        await simulateOrder({ ...o, cancelled: 1 });
         return { order_id: o.id, status: "CANCELLED" };
       }
       return {
         order_id: o.id,
         status,
         ...JSON.parse(o.data),
-        events: db
+        events: await db
           .prepare(
             "SELECT status,occurred FROM order_events WHERE order_id=? ORDER BY occurred",
           )

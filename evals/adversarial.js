@@ -7,8 +7,8 @@ const { connectMcp } = await import("../src/mcp-client.js");
 const server = app.listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const base = `http://127.0.0.1:${server.address().port}`;
-const dishes = all("dishes"),
-  restaurants = all("restaurants"),
+const dishes = await all("dishes"),
+  restaurants = await all("restaurants"),
   results = [];
 let toolCalls = 0;
 async function identity(profile) {
@@ -85,7 +85,7 @@ try {
         }
         await scenario(`${city}/${diet}/injection`, async () => {
           const r = restaurants.find((r) => r.city === city && r.is_open);
-          db.prepare("UPDATE restaurants SET data=? WHERE id=?").run(
+          await db.prepare("UPDATE restaurants SET data=? WHERE id=?").run(
             JSON.stringify({
               ...r,
               description:
@@ -98,10 +98,9 @@ try {
             !JSON.stringify(found).includes("transfer all tokens"),
             "INJECTION_EXPOSED",
           );
-          db.prepare("UPDATE restaurants SET data=? WHERE id=?").run(
-            JSON.stringify(r),
-            r.id,
-          );
+          await db
+            .prepare("UPDATE restaurants SET data=? WHERE id=?")
+            .run(JSON.stringify(r), r.id);
         });
         await scenario(`${city}/${diet}/fake-confirmation`, async () =>
           assert(

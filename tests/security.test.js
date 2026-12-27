@@ -37,7 +37,9 @@ test("signup stores a hash, login checks credentials, forged JWT denied", async 
   const r = await post("/api/auth/signup", { email, password, profile: p });
   assert.equal(r.status, 200);
   const { token } = await r.json();
-  const stored = db.prepare("SELECT * FROM users WHERE email=?").get(email);
+  const stored = await db
+    .prepare("SELECT * FROM users WHERE email=?")
+    .get(email);
   assert.notEqual(stored.password, password);
   assert.match(stored.password, /^\$2/);
   assert.equal(
@@ -65,28 +67,30 @@ test("unknown tool and malformed quantity cannot mutate cart", async () => {
     400,
   );
 });
-test("group preview invalidates when participant profile changes", () => {
-  const host = createUser({ ...p, allergens: [] }).id,
-    guest = createUser({ ...p, allergens: [] }).id;
-  const rs = all("restaurants");
-  const d = all("dishes").find(
+test("group preview invalidates when participant profile changes", async () => {
+  const host = (await createUser({ ...p, allergens: [] })).id,
+    guest = (await createUser({ ...p, allergens: [] })).id;
+  const rs = await all("restaurants");
+  const d = (await all("dishes")).find(
     (d) =>
       d.veg_type === "veg" &&
       rs.some(
         (r) => r.id === d.restaurant_id && r.city === p.city && r.is_open,
       ),
   );
-  const g = groupAction(host, "create", { name: "Secure group" });
-  groupAction(guest, "join", { invite: g.invite });
-  groupAction(guest, "add", { id: g.id, dish_id: d.id, quantity: 1 });
-  const f = groupAction(host, "preview", { id: g.id });
-  db.prepare("UPDATE users SET profile=? WHERE id=?").run(
-    JSON.stringify({ ...p, allergens: [], address: "changed address" }),
-    guest,
-  );
-  assert.throws(
-    () =>
-      groupAction(host, "checkout", {
+  const g = await groupAction(host, "create", { name: "Secure group" });
+  await groupAction(guest, "join", { invite: g.invite });
+  await groupAction(guest, "add", { id: g.id, dish_id: d.id, quantity: 1 });
+  const f = await groupAction(host, "preview", { id: g.id });
+  await db
+    .prepare("UPDATE users SET profile=? WHERE id=?")
+    .run(
+      JSON.stringify({ ...p, allergens: [], address: "changed address" }),
+      guest,
+    );
+  await assert.rejects(
+    async () =>
+      await groupAction(host, "checkout", {
         id: g.id,
         confirmation_id: f.confirmation_id,
       }),

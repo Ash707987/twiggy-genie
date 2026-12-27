@@ -4,7 +4,7 @@ Public source is available at [Ash707987/twiggy-genie](https://github.com/Ash707
 
 Food ordering through an authenticated commerce API, a remote MCP server and a conversational web app. All 120 restaurants and 3,000 dishes are seeded with their original IDs. Genie uses an actual HTTP MCP client for every commerce action.
 
-Requires Node.js 24 and npm. Uses Express, the official MCP SDK, Zod, transactional SQLite and a browser frontend. SQLite requires one application instance and persistent storage. This is a deliberate change from the initial Next.js/PostgreSQL proposal.
+Requires Node.js 24 and npm. Uses Express, the official MCP SDK, Zod, PostgreSQL and a browser frontend. The free hosted configuration uses Neon PostgreSQL and a Render Free web service with no paid disk. SQLite remains available for local development when DATABASE_URL is absent.
 
 ```bash
 npm ci
@@ -62,9 +62,9 @@ The lifecycle simulator persists events and runs every second, advancing statuse
 
 Standard REST routes include `/api/restaurants`, `/api/restaurants/:id/menu`, `/api/cart`, `/api/cart/items`, `/api/orders/preview`, `/api/orders`, `/api/orders/:id`, `/api/orders/:id/cancel` and `/api/orders/:id/events`. Authentication uses `/api/auth/signup`, `/api/auth/login` and `/api/profile`. Chat and groups use `/api/chat/stream`, `/api/conversation`, `/api/suggestions` and `/api/groups/:action`.
 
-Deploy using Dockerfile, `compose.yaml` or `render.yaml`, mounting `/app/var` and supplying a stable random JWT secret of at least 32 characters. Configure HTTPS at the hosting edge. The Render blueprint selects a paid starter instance and persistent disk. No service has been provisioned or billed. Render requires paid compute for [persistent disks](https://render.com/docs/disks). The Docker image was built and tested for production startup, MCP-backed ordering, cancellation and persistence across restart. See outputs/container-verification.json.
+The hosted configuration is free within provider quotas. `render.yaml` selects Render Free with no disk and uses an external Neon Free PostgreSQL database. Set DATABASE_URL as a protected environment variable. Accounts, carts, confirmations and orders remain in PostgreSQL across web-service restarts. Render Free sleeps after idle periods and can take about a minute to wake. See [Render Free limits](https://render.com/docs/free) and [Neon Free quotas](https://neon.com/pricing). The hosted AGENT_MODE=local setting prevents billable model calls.
 
-Render planning returned `need_payment_info`; no service exists and no deployment was approved. Payment information must be configured in the confirmed Render workspace before planning can succeed. The live model still requires a provider key. See `outputs/deployment-status.json` for the recorded status.
+SQLite remains a local fallback when DATABASE_URL is absent. With PostgreSQL, JWT signing uses an explicitly supplied JWT_SECRET or a domain-separated HKDF key derived from the protected database credential. Rotating that credential invalidates existing sessions. `compose.yaml` supplies a local PostgreSQL container for development. See `outputs/deployment-status.json` for recorded hosting status.
 
 The dataset is included as the user's challenge material; no additional redistribution licence is assumed. See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
 

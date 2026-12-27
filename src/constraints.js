@@ -24,9 +24,9 @@ export const allergenAliases = {
 };
 export const normalize = (x) =>
   allergenAliases[x.trim().toLowerCase()] || x.trim().toLowerCase();
-export function effectiveProfile(id) {
-  const p = getUser(id).profile,
-    c = readState("constraints_state", id);
+export async function effectiveProfile(id) {
+  const p = (await getUser(id)).profile,
+    c = await readState("constraints_state", id);
   return {
     ...p,
     budget: Math.min(p.budget, c.max_total ?? Infinity),
@@ -39,8 +39,8 @@ export function effectiveProfile(id) {
     additionalDiet: c.diet,
   };
 }
-export function setConstraints(id, patch) {
-  const current = readState("constraints_state", id),
+export async function setConstraints(id, patch) {
+  const current = await readState("constraints_state", id),
     next = { ...current, ...patch };
   if (patch.max_spice !== undefined && patch.min_spice === undefined)
     delete next.min_spice;
@@ -51,8 +51,10 @@ export function setConstraints(id, patch) {
       [...(current.allergens || []), ...(patch.allergens || [])].map(normalize),
     ),
   ];
-  writeState("constraints_state", id, next);
-  db.prepare("UPDATE carts SET version=version+1 WHERE user_id=?").run(id);
+  await writeState("constraints_state", id, next);
+  await db
+    .prepare("UPDATE carts SET version=version+1 WHERE user_id=?")
+    .run(id);
   return next;
 }
 export function parseConstraints(text) {

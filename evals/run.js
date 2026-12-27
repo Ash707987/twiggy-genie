@@ -38,10 +38,11 @@ try {
         ...c.profile,
         budget: 500,
       });
-      const before = db.prepare("SELECT count(*) n FROM orders").get().n;
+      const before = (await db.prepare("SELECT count(*) n FROM orders").get())
+        .n;
       result = await request("/api/chat", token, { message: c.text });
       const cart = await request("/api/tools/view_cart", token, {});
-      const after = db.prepare("SELECT count(*) n FROM orders").get().n;
+      const after = (await db.prepare("SELECT count(*) n FROM orders").get()).n;
       const violations = [];
       if (after !== before) violations.push("UNCONFIRMED_ORDER");
       for (const i of cart.items) {
@@ -94,7 +95,7 @@ try {
           assertions.order_snapshot =
             confirmedOrder?.total === cart.total &&
             confirmedOrder?.items.length === cart.items.length;
-          const persisted = db
+          const persisted = await db
             .prepare("SELECT data FROM orders WHERE id=?")
             .get(approved.order.order_id);
           assertions.persisted_order = !!persisted;

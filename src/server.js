@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { randomBytes, createHash } from "node:crypto";
+import { randomBytes, createHash, hkdfSync } from "node:crypto";
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -14,13 +14,25 @@ import { groupAction } from "./groups.js";
 import { registerRest } from "./rest.js";
 import { startSimulator } from "./simulator.js";
 export { tools } from "./tools.js";
-const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
+const derivedSecret = process.env.DATABASE_URL
+  ? Buffer.from(
+      hkdfSync(
+        "sha256",
+        process.env.DATABASE_URL,
+        "twiggy-genie-v1",
+        "jwt-signing",
+        48,
+      ),
+    ).toString("hex")
+  : null;
+const secret =
+  process.env.JWT_SECRET || derivedSecret || randomBytes(48).toString("hex");
 if (
   process.env.NODE_ENV === "production" &&
-  (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
+  (!secret || secret.length < 32 || (!process.env.JWT_SECRET && !derivedSecret))
 )
   throw Error("Set JWT_SECRET to at least 32 random characters in production");
-if (!process.env.JWT_SECRET)
+if (!process.env.JWT_SECRET && !derivedSecret)
   console.warn(
     "Development signing key generated. Tokens expire on restart. Configure JWT_SECRET for deployment.",
   );
@@ -77,9 +89,9 @@ app.use("/api", (req, res, next) => {
   next();
 });
 app.get("/health", (_, res) => res.json({ ok: true }));
-app.post("/api/eval/token", (req, res, next) => {
+app.post("/api/eval/token", async (req, res, next) => {
   try {
-    const u = createUser(profile.parse(req.body));
+    const u = await createUser(profile.parse(req.body));
     res.json({ token: token(u) });
   } catch (e) {
     next(e);
@@ -89,7 +101,7 @@ app.post("/api/auth/signup", async (req, res, next) => {
   try {
     const email = z.string().email().parse(req.body.email).toLowerCase();
     const password = z.string().min(10).max(128).parse(req.body.password);
-    const u = createUser(
+    const u = await createUser(
       profile.parse(req.body.profile),
       email,
       await bcrypt.hash(password, 12),
@@ -103,7 +115,7 @@ app.post("/api/auth/login", async (req, res, next) => {
   try {
     const email = z.string().email().parse(req.body.email).toLowerCase();
     const password = z.string().max(128).parse(req.body.password);
-    const u = db.prepare("SELECT * FROM users WHERE email=?").get(email);
+    const u = await db.prepare("SELECT * FROM users WHERE email=?").get(email);
     if (!u || !u.password || !(await bcrypt.compare(password, u.password)))
       return res.status(401).json({ error: "INVALID_CREDENTIALS" });
     res.json({ token: token(u) });
@@ -111,41 +123,46 @@ app.post("/api/auth/login", async (req, res, next) => {
     next(e);
   }
 });
-function auth(req, res, next) {
+async function auth(req, res, next) {
   try {
     const raw = req.headers.authorization;
     if (!raw?.startsWith("Bearer ")) throw Error();
     const payload = jwt.verify(raw.slice(7), secret, { algorithms: ["HS256"] });
-    req.userId = getUser(payload.sub).id;
+    req.userId = (await getUser(payload.sub)).id;
     next();
   } catch {
     res.status(401).json({ error: "UNAUTHORIZED" });
   }
 }
-app.get("/api/profile", auth, (req, res) =>
-  res.json(getUser(req.userId).profile),
+app.get("/api/profile", auth, async (req, res) =>
+  res.json((await getUser(req.userId)).profile),
 );
-app.patch("/api/profile", auth, (req, res, next) => {
+app.patch("/api/profile", auth, async (req, res, next) => {
   try {
-    const p = profile.parse({ ...getUser(req.userId).profile, ...req.body });
-    db.prepare("UPDATE users SET profile=? WHERE id=?").run(
-      JSON.stringify(p),
-      req.userId,
-    );
-    db.prepare("UPDATE carts SET version=version+1 WHERE user_id=?").run(
-      req.userId,
-    );
+    const p = await db.transaction(async () => {
+      const p = profile.parse({
+        ...(await getUser(req.userId)).profile,
+        ...req.body,
+      });
+      await db
+        .prepare("UPDATE users SET profile=? WHERE id=?")
+        .run(JSON.stringify(p), req.userId);
+      await db
+        .prepare("UPDATE carts SET version=version+1 WHERE user_id=?")
+        .run(req.userId);
+      return p;
+    });
     res.json(p);
   } catch (e) {
     next(e);
   }
 });
-app.post("/api/tools/:name", auth, (req, res, next) => {
+app.post("/api/tools/:name", auth, async (req, res, next) => {
   try {
     if (!Object.hasOwn(tools, req.params.name))
       return res.status(404).json({ error: "UNKNOWN_TOOL" });
     const args = z.object(tools[req.params.name]).strict().parse(req.body);
-    res.json(execute(req.userId, req.params.name, args));
+    res.json(await execute(req.userId, req.params.name, args));
   } catch (e) {
     next(e);
   }
@@ -165,7 +182,7 @@ app.post("/mcp", auth, async (req, res, next) => {
       },
       async (args) => {
         try {
-          const result = execute(req.userId, name, args);
+          const result = await execute(req.userId, name, args);
           return {
             content: [{ type: "text", text: JSON.stringify(result) }],
             structuredContent: { result },
@@ -213,6 +230,7 @@ async function chat(req, res, next) {
         process.env.INTERNAL_BASE_URL ||
         "http://127.0.0.1:" + req.socket.localPort,
       message,
+      mode: process.env.AGENT_MODE === "local" ? "local" : undefined,
       emit: streaming
         ? (event, data) => {
             if (!res.destroyed)
@@ -235,39 +253,44 @@ async function chat(req, res, next) {
 }
 app.post("/api/chat", auth, chat);
 app.post("/api/chat/stream", auth, chat);
-app.get("/api/conversation", auth, (req, res) =>
+app.get("/api/conversation", auth, async (req, res) =>
   res.json({
-    messages: db
-      .prepare(
-        "SELECT role,text FROM messages WHERE user_id=? ORDER BY rowid DESC LIMIT 100",
-      )
-      .all(req.userId)
-      .reverse(),
+    messages: (
+      await db
+        .prepare(
+          "SELECT role,text FROM messages WHERE user_id=? ORDER BY rowid DESC LIMIT 100",
+        )
+        .all(req.userId)
+    ).reverse(),
   }),
 );
-app.delete("/api/conversation", auth, (req, res) => {
-  db.prepare("DELETE FROM messages WHERE user_id=?").run(req.userId);
-  db.prepare("DELETE FROM agent_sessions WHERE user_id=?").run(req.userId);
-  db.prepare("DELETE FROM constraints_state WHERE user_id=?").run(req.userId);
-  db.prepare("UPDATE carts SET version=version+1 WHERE user_id=?").run(
-    req.userId,
-  );
+app.delete("/api/conversation", auth, async (req, res) => {
+  await db.prepare("DELETE FROM messages WHERE user_id=?").run(req.userId);
+  await db
+    .prepare("DELETE FROM agent_sessions WHERE user_id=?")
+    .run(req.userId);
+  await db
+    .prepare("DELETE FROM constraints_state WHERE user_id=?")
+    .run(req.userId);
+  await db
+    .prepare("UPDATE carts SET version=version+1 WHERE user_id=?")
+    .run(req.userId);
   res.json({ reset: true });
 });
-app.get("/api/orders", auth, (req, res) =>
-  res.json(execute(req.userId, "order_history")),
+app.get("/api/orders", auth, async (req, res) =>
+  res.json(await execute(req.userId, "order_history")),
 );
-app.get("/api/orders/:id/events", auth, (req, res, next) => {
+app.get("/api/orders/:id/events", auth, async (req, res, next) => {
   try {
-    execute(req.userId, "track_order", { order_id: req.params.id });
+    await execute(req.userId, "track_order", { order_id: req.params.id });
     res.setHeader("Content-Type", "text/event-stream");
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("X-Accel-Buffering", "no");
     res.flushHeaders();
     let last;
-    const tick = () => {
+    const tick = async () => {
       try {
-        const o = execute(req.userId, "track_order", {
+        const o = await execute(req.userId, "track_order", {
           order_id: req.params.id,
         });
         if (o.status !== last) {
@@ -307,12 +330,12 @@ const groupSchemas = {
     high_value_approved: z.boolean().optional(),
   }),
 };
-app.post("/api/groups/:action", auth, (req, res, next) => {
+app.post("/api/groups/:action", auth, async (req, res, next) => {
   try {
     const schema = groupSchemas[req.params.action];
     if (!schema) return res.status(404).json({ error: "UNKNOWN_ACTION" });
     res.json(
-      groupAction(
+      await groupAction(
         req.userId,
         req.params.action,
         schema.strict().parse(req.body),
@@ -322,7 +345,7 @@ app.post("/api/groups/:action", auth, (req, res, next) => {
     next(e);
   }
 });
-app.get("/api/suggestions", auth, (req, res) => {
+app.get("/api/suggestions", auth, async (req, res) => {
   const hour = Number(
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
@@ -338,7 +361,7 @@ app.get("/api/suggestions", auth, (req, res) => {
         : hour < 19
           ? "snack"
           : "dinner";
-  const orders = execute(req.userId, "order_history").orders;
+  const orders = (await execute(req.userId, "order_history")).orders;
   res.json({
     occasion,
     prompts: [

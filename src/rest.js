@@ -3,10 +3,10 @@ import { execute } from "./commerce.js";
 import { tools } from "./tools.js";
 export function registerRest(app, auth) {
   const register = (method, path, tool, args) =>
-    app[method](path, auth, (req, res, next) => {
+    app[method](path, auth, async (req, res, next) => {
       try {
         res.json(
-          execute(
+          await execute(
             req.userId,
             tool,
             z.object(tools[tool]).strict().parse(args(req)),

@@ -23,7 +23,7 @@ export async function runAgent({
     trace = [];
   let client;
   let usage = { input_tokens: 0, output_tokens: 0, cost_usd: 0 };
-  const state = readState("agent_sessions", userId);
+  const state = await readState("agent_sessions", userId);
   const hindi =
     /\b(bhai|andar|mangwa|nahi|haan|teekha|chahiye|kar do)\b|[\u0900-\u097f]/i.test(
       message,
@@ -43,23 +43,17 @@ export async function runAgent({
     if (value?.error) throw Error(value.error);
     return value;
   }
-  function remember() {
-    writeState("agent_sessions", userId, state);
+  async function remember() {
+    await writeState("agent_sessions", userId, state);
   }
   async function finish(reply, extra = {}) {
-    remember();
-    db.prepare("INSERT INTO messages VALUES(?,?,?,?)").run(
-      randomUUID(),
-      userId,
-      "user",
-      message,
-    );
-    db.prepare("INSERT INTO messages VALUES(?,?,?,?)").run(
-      randomUUID(),
-      userId,
-      "assistant",
-      reply,
-    );
+    await remember();
+    await db
+      .prepare("INSERT INTO messages(id,user_id,role,text) VALUES(?,?,?,?)")
+      .run(randomUUID(), userId, "user", message);
+    await db
+      .prepare("INSERT INTO messages(id,user_id,role,text) VALUES(?,?,?,?)")
+      .run(randomUUID(), userId, "assistant", reply);
     for (const chunk of reply.match(/.{1,28}(?:\s|$)|.{1,28}/gs) || []) {
       emit("delta", { text: chunk });
       await new Promise((r) => setTimeout(r, 1));
@@ -159,12 +153,13 @@ export async function runAgent({
         question: z.string().max(300).optional(),
         constraints: z.object(constraintsSchema).optional(),
       });
-      const history = db
-        .prepare(
-          "SELECT role,text FROM messages WHERE user_id=? ORDER BY rowid DESC LIMIT 12",
-        )
-        .all(userId)
-        .reverse();
+      const history = (
+        await db
+          .prepare(
+            "SELECT role,text FROM messages WHERE user_id=? ORDER BY rowid DESC LIMIT 12",
+          )
+          .all(userId)
+      ).reverse();
       const response = await fetch(
         `${process.env.OPENAI_BASE_URL || "https://api.openai.com/v1"}/chat/completions`,
         {
@@ -212,7 +207,7 @@ export async function runAgent({
           : null;
       if (intent.constraints) {
         const proposed = { ...intent.constraints };
-        const previous = readState("constraints_state", userId);
+        const previous = await readState("constraints_state", userId);
         if (
           parsed.max_total === undefined &&
           previous.max_total !== undefined

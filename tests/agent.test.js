@@ -42,7 +42,7 @@ test("multi turn quantity, preview, explicit consent and memory", async () => {
     message: "Find a mild vegetarian dinner under 900",
   });
   assert.ok(a.preview);
-  assert.equal(db.prepare("SELECT count(*) n FROM orders").get().n, 0);
+  assert.equal((await db.prepare("SELECT count(*) n FROM orders").get()).n, 0);
   const b = await req("/api/chat", t, { message: "make it two" });
   assert.equal(b.preview.items[0].quantity, 2);
   const c = await req("/api/chat", t, { message: "yes" });
@@ -96,10 +96,9 @@ test("order SSE authorizes owner and reports persisted simulator state", async (
   const t = await user();
   const a = await req("/api/chat", t, { message: "Find a vegetarian meal" });
   const b = await req("/api/chat", t, { message: "yes" });
-  db.prepare("UPDATE orders SET created=? WHERE id=?").run(
-    Date.now() - 121000,
-    b.order.order_id,
-  );
+  await db
+    .prepare("UPDATE orders SET created=? WHERE id=?")
+    .run(Date.now() - 121000, b.order.order_id);
   const r = await fetch(base + `/api/orders/${b.order.order_id}/events`, {
     headers: { Authorization: `Bearer ${t}` },
   });
