@@ -6,3 +6,4 @@ work/
 test-results/
 outputs/browser-report/
 outputs/*.zip
+outputs/publication-review.md

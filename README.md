@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+Public source is available at [Ash707987/twiggy-genie](https://github.com/Ash707987/twiggy-genie). The [verified CI run](https://github.com/Ash707987/twiggy-genie/actions/runs/52085882188) passed backend tests, formatting, evaluations and browser checks.
+
 Food ordering through an authenticated commerce API, a remote MCP server and a conversational web app. All 120 restaurants and 3,000 dishes are seeded with their original IDs. Genie uses an actual HTTP MCP client for every commerce action.
 
 Requires Node.js 24 and npm. Uses Express, the official MCP SDK, Zod, transactional SQLite and a browser frontend. SQLite requires one application instance and persistent storage. This is a deliberate change from the initial Next.js/PostgreSQL proposal.
@@ -62,7 +64,9 @@ Standard REST routes include `/api/restaurants`, `/api/restaurants/:id/menu`, `/
 
 Deploy using Dockerfile, `compose.yaml` or `render.yaml`, mounting `/app/var` and supplying a stable random JWT secret of at least 32 characters. Configure HTTPS at the hosting edge. The Render blueprint selects a paid starter instance and persistent disk. No service has been provisioned or billed. Render requires paid compute for [persistent disks](https://render.com/docs/disks). The Docker image was built and tested for production startup, MCP-backed ordering, cancellation and persistence across restart. See outputs/container-verification.json.
 
-GitHub Actions runs tests, formatting, evaluations and browser checks. Publishing the public repository and hosted endpoint requires account connections. The dataset is included as the user's challenge material; no additional redistribution licence is assumed. See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+Render planning returned `need_payment_info`; no service exists and no deployment was approved. Payment information must be configured in the confirmed Render workspace before planning can succeed. The live model still requires a provider key. See `outputs/deployment-status.json` for the recorded status.
+
+The dataset is included as the user's challenge material; no additional redistribution licence is assumed. See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
 
 <!-- eval-start -->
 

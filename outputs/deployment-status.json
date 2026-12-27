@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/Ash707987/twiggy-genie",
+  "visibility": "public",
+  "created_at": "2026-12-27T09:08:14Z",
+  "verified_code_commit": "39fcf6157a7f65a836e5b20655257b954a102407",
+  "ci": {
+    "url": "https://github.com/Ash707987/twiggy-genie/actions/runs/52085882188",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "render": {
+    "blueprint_status": "created",
+    "planning_outcome": "failed",
+    "reason": "need_payment_info",
+    "resources_created": 0,
+    "deployment_approved": false,
+    "plan": "starter",
+    "disk_gb": 1
+  },
+  "remaining_requirements": [
+    "Configure payment information in the confirmed Render workspace",
+    "Review and authorize the successful deployment plan before application",
+    "Configure a model API key securely for live-model evaluation"
+  ]
+}

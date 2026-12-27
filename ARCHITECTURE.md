@@ -52,4 +52,4 @@ Lifecycle events are written on a timer and recovered from persisted timestamps 
 
 SQLite keeps local execution self-contained and requires one replica with a persistent disk. Multiple replicas would require PostgreSQL transactions, a distributed conversation lock and shared rate limits. Passwords use bcrypt, tokens use HS256 with expiry, SQL uses parameters and production startup requires a stable secret. Health checks, error logs, tool traces and evaluations provide observability.
 
-Live model quality and hosted deployment remain unverified pending account access. Evaluation limitations and measured failures are recorded in EVALUATIONS.md.
+Live model quality and hosted deployment remain unverified pending provider credentials and Render payment setup. Evaluation limitations and measured failures are recorded in EVALUATIONS.md.

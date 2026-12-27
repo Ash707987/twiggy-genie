@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T09:00:58.258Z",
+  "generated_at": "2026-12-27T09:11:17.969Z",
   "backend_tests": {
     "passed": 23,
     "failed": 0
@@ -38,7 +38,7 @@
   },
   "unverified": [
     "Live LLM provider and benchmark",
-    "Public GitHub repository and hosted endpoint",
+    "Hosted endpoint pending Render payment setup and reviewed deployment approval",
     "Physical microphone recognition"
   ],
   "failed_official_cases": [
